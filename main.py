@@ -15,16 +15,21 @@ for index,rows in df.iterrows():
     # Write the header
     pdf.cell(0, 12, rows['Topic'], 0, 1, "L")
     # Creates a line
-    pdf.line(10,20,200,20)
-
-    # Create a footer
+    for height in range(20,300,20):
+        pdf.line(10,height,200,height)
+    # Insert dummy lines before footer
     pdf.ln(265)
+    # Write footer
     pdf.set_font(family="Times", style="I", size=8)
     pdf.set_text_color(180,180,180)
     pdf.cell(0, 10, rows['Topic'], 0, 1, "R")
 
     for i in range(rows['Pages'] - 1):
+        # Add empty pages as count mentioned on CSV
         pdf.add_page()
+        for height in range(20, 300, 20):
+            pdf.line(10, height, 200, height)
+        # Insert dummy lines before footer
         pdf.ln(275)
         # Create a footer
         pdf.set_font(family="Times", style="I", size=8)
