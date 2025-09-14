@@ -33,7 +33,7 @@ for index,rows in df.iterrows():
         pdf.ln(275)
         # Create a footer
         pdf.set_font(family="Times", style="I", size=8)
-        pdf.set_text_color(180, 180, 180)
+        pdf.set_text_color(160, 160, 160)
         pdf.cell(0, 10, rows['Topic'], 0, 1, "R")
 
 
